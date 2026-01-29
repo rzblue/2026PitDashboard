@@ -1,0 +1,53 @@
+dashboard_config:
+  version: "1.0"
+  
+  robot:
+    team_number: 4567
+    nt4_port: 5810
+  
+  logs:
+    auto_download: true
+    download_path: "./logs"
+    remote_paths:
+      - "/home/lvuser/logs"
+    deduplication: "hash"
+    conflict_resolution: "rename_timestamp"
+  
+  sections:
+    - name: "Power System"
+      priority: critical
+      collapsed: false
+      items:
+        - topic: "/robot/battery/voltage"
+          display_name: "Battery Voltage"
+          type: number
+          unit: "V"
+          decimals: 2
+          show_history: true
+          history_duration: 60
+          thresholds:
+            critical: "< 11.5"
+            warning: "< 12.0"
+            normal: ">= 12.0"
+        
+        - topic: "/robot/battery/current"
+          display_name: "Total Current"
+          type: number
+          unit: "A"
+          decimals: 1
+          show_history: true
+          thresholds:
+            warning: "> 100"
+    
+    - name: "Communication"
+      priority: high
+      collapsed: false
+      items:
+        - topic: "/robot/can/utilization"
+          display_name: "CAN Utilization"
+          type: number
+          unit: "%"
+          decimals: 1
+          thresholds:
+            critical: "> 90"
+            warning: "> 70"
